@@ -1,0 +1,312 @@
+import React, { useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Sparkles, ShoppingBag, Leaf, Star, Truck, Shield, Instagram, Twitter, Tiktok, Mail } from "lucide-react";
+
+// ---------------------------------------------
+// LoufeWear — one-file React landing page
+// Ready for GitHub: src/App.jsx (or app/page.tsx for Next.js)
+// Tailwind + shadcn/ui + Framer Motion
+// ---------------------------------------------
+
+const products = [
+  {
+    id: "cozy-set",
+    name: "Cozy Cloud Set",
+    tagline: "Feather‑soft hoodie + jogger",
+    price: 89,
+    badge: "Bestseller",
+  },
+  {
+    id: "linen-lounge",
+    name: "Breezy Linen Lounge",
+    tagline: "Breathable summer essential",
+    price: 79,
+    badge: "New",
+  },
+  {
+    id: "midnight-robe",
+    name: "Midnight Wrap Robe",
+    tagline: "Luxury drape, zero fuss",
+    price: 99,
+    badge: "Limited",
+  },
+];
+
+const testimonials = [
+  {
+    name: "Kaya R.",
+    body: "I wore the Cloud Set on a 10‑hour flight—still felt like a hug.",
+    rating: 5,
+  },
+  {
+    name: "Amir P.",
+    body: "Minimal look, premium feel. And it actually washes well.",
+    rating: 5,
+  },
+  {
+    name: "June T.",
+    body: "Gifted the robe. Kept one for me. Zero regrets.",
+    rating: 5,
+  },
+];
+
+export default function LoufeWear() {
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+
+  const year = useMemo(() => new Date().getFullYear(), []);
+
+  function handleSubscribe(e) {
+    e.preventDefault();
+    const ok = /[^@\s]+@[^@\s]+\.[^@\s]+/.test(email);
+    setMessage(ok ? "You're on the list! 🎉" : "Please enter a valid email.");
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-stone-50 via-white to-stone-50 text-stone-900">
+      {/* Top Ribbon */}
+      <div className="w-full bg-stone-900 text-stone-50">
+        <div className="mx-auto max-w-7xl px-4 py-2 text-center text-sm">
+          <span className="inline-flex items-center gap-2">
+            <Sparkles className="h-4 w-4" />
+            Free U.S. shipping over $75 • 30‑day cozy guarantee
+          </span>
+        </div>
+      </div>
+
+      {/* Navbar */}
+      <header className="sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/60 border-b">
+        <div className="mx-auto max-w-7xl px-4 py-4 flex items-center justify-between">
+          <a href="#home" className="font-black tracking-tight text-xl">LOUFE<span className="text-stone-500">WEAR</span></a>
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#shop" className="hover:opacity-70">Shop</a>
+            <a href="#story" className="hover:opacity-70">Our Story</a>
+            <a href="#reviews" className="hover:opacity-70">Reviews</a>
+            <a href="#newsletter" className="hover:opacity-70">Newsletter</a>
+          </nav>
+          <Button className="rounded-2xl px-4 py-2" variant="default">
+            <ShoppingBag className="mr-2 h-4 w-4" /> Cart
+          </Button>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section id="home" className="relative overflow-hidden">
+        <div className="absolute inset-0 -z-10 opacity-40" aria-hidden>
+          <svg className="w-full h-full" viewBox="0 0 800 400" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0%" stopColor="#f5f5f4" />
+                <stop offset="100%" stopColor="#e7e5e4" />
+              </linearGradient>
+            </defs>
+            <rect width="800" height="400" fill="url(#g)" />
+            <g opacity="0.2">
+              {[...Array(24)].map((_, i) => (
+                <circle key={i} cx={Math.random() * 800} cy={Math.random() * 400} r={Math.random() * 80 + 20} fill="#d6d3d1" />
+              ))}
+            </g>
+          </svg>
+        </div>
+        <div className="mx-auto max-w-7xl px-4 py-24 grid md:grid-cols-2 gap-12 items-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.05]">
+              Loungewear that <span className="underline decoration-wavy decoration-stone-400">loves you back</span>.
+            </h1>
+            <p className="mt-6 text-stone-700 text-lg md:text-xl max-w-prose">
+              Meet LoufeWear—minimal, breathable, insanely soft pieces built for home, coffee runs, and everything in between.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button className="rounded-2xl px-5 py-6 text-base">
+                Shop new arrivals
+              </Button>
+              <Button variant="secondary" className="rounded-2xl px-5 py-6 text-base">
+                Learn more
+              </Button>
+            </div>
+            <div className="mt-6 flex items-center gap-4 text-sm text-stone-600">
+              <div className="inline-flex items-center gap-2"><Leaf className="h-4 w-4" /> sustainable fabrics</div>
+              <div className="inline-flex items-center gap-2"><Shield className="h-4 w-4" /> cozy guarantee</div>
+              <div className="inline-flex items-center gap-2"><Truck className="h-4 w-4" /> fast shipping</div>
+            </div>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.15 }} className="relative">
+            <div className="aspect-[4/5] rounded-3xl shadow-xl bg-gradient-to-br from-stone-200 to-stone-100 flex items-center justify-center">
+              <div className="text-center p-8">
+                <div className="mx-auto mb-4 h-16 w-16 rounded-full bg-white/70 backdrop-blur flex items-center justify-center shadow">
+                  <Sparkles className="h-7 w-7" />
+                </div>
+                <p className="font-semibold text-xl">Signature Soft Knit</p>
+                <p className="text-stone-600 mt-2">Engineered for breathability + stretch</p>
+              </div>
+            </div>
+            <Badge className="absolute -top-3 -right-3 rounded-2xl">New Drop</Badge>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Shop */}
+      <section id="shop" className="mx-auto max-w-7xl px-4 py-16">
+        <div className="mb-10 flex items-end justify-between">
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Shop the vibe</h2>
+            <p className="text-stone-600 mt-2">Core pieces for off‑duty days and on‑point errands.</p>
+          </div>
+          <Button variant="outline" className="rounded-2xl">View all</Button>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {products.map((p, i) => (
+            <motion.div key={p.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.05 }}>
+              <Card className="rounded-3xl overflow-hidden">
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-xl">{p.name}</CardTitle>
+                    <Badge variant="secondary" className="rounded-xl">{p.badge}</Badge>
+                  </div>
+                  <p className="text-sm text-stone-600">{p.tagline}</p>
+                </CardHeader>
+                <CardContent>
+                  <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-stone-200 to-stone-100 flex items-center justify-center">
+                    <div className="text-stone-500">(product image)</div>
+                  </div>
+                  <div className="mt-4 flex items-center justify-between">
+                    <div className="text-lg font-semibold">${p.price}</div>
+                    <Button className="rounded-xl" variant="default">Add to cart</Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Story */}
+      <section id="story" className="mx-auto max-w-7xl px-4 py-20">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Designed for the slow moments</h2>
+            <p className="mt-4 text-stone-700 leading-relaxed">
+              We started LoufeWear with one goal: make fewer, better pieces that you’ll actually live in. Every fabric is selected for softness and longevity, then cut with an easy, modern silhouette that moves with you.
+            </p>
+            <ul className="mt-6 space-y-3 text-stone-700">
+              <li className="flex items-center gap-2"><Leaf className="h-4 w-4" /> OEKO‑TEX® certified mills</li>
+              <li className="flex items-center gap-2"><Shield className="h-4 w-4" /> 30‑day wear‑test guarantee</li>
+              <li className="flex items-center gap-2"><Truck className="h-4 w-4" /> Carbon‑neutral shipping</li>
+            </ul>
+          </div>
+          <div className="relative">
+            <div className="aspect-[4/5] rounded-3xl bg-gradient-to-br from-stone-100 to-stone-200 shadow-inner" />
+            <div className="absolute -bottom-6 -left-6 rotate-[-3deg]">
+              <Card className="rounded-2xl shadow-lg">
+                <CardContent className="p-4">
+                  <div className="flex items-center gap-2">
+                    <Star className="h-4 w-4" />
+                    <span className="text-sm font-semibold">4.9 average</span>
+                  </div>
+                  <p className="text-sm text-stone-600 mt-1">2,400+ happy loungers</p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Reviews */}
+      <section id="reviews" className="mx-auto max-w-7xl px-4 py-16">
+        <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-8">What people are saying</h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          {testimonials.map((t, i) => (
+            <Card key={i} className="rounded-3xl">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-1">
+                  {Array.from({ length: t.rating }).map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-current" />
+                  ))}
+                </div>
+                <p className="mt-4 text-stone-800">“{t.body}”</p>
+                <p className="mt-3 text-sm text-stone-600">— {t.name}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Newsletter */}
+      <section id="newsletter" className="mx-auto max-w-7xl px-4 py-20">
+        <div className="rounded-3xl border bg-white shadow-sm p-8 md:p-12 grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <h3 className="text-2xl md:text-3xl font-bold tracking-tight">Join the Loufe List</h3>
+            <p className="mt-2 text-stone-700">New drops, secret sales, and 10% off your first order.</p>
+            <ul className="mt-4 text-sm text-stone-600 space-y-1">
+              <li className="flex items-center gap-2"><Mail className="h-4 w-4" /> We send 1–2 emails/month</li>
+              <li className="flex items-center gap-2"><Shield className="h-4 w-4" /> Unsubscribe anytime</li>
+            </ul>
+          </div>
+          <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3">
+            <Input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="your@email.com"
+              className="rounded-2xl h-12"
+              aria-label="Email address"
+            />
+            <Button type="submit" className="rounded-2xl h-12 px-6">Get 10% off</Button>
+            {message && (
+              <div className="sm:col-span-2 text-sm text-stone-700">{message}</div>
+            )}
+          </form>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-10 grid md:grid-cols-4 gap-8 text-sm">
+          <div>
+            <div className="font-black tracking-tight text-lg">LOUFE<span className="text-stone-500">WEAR</span></div>
+            <p className="mt-3 text-stone-600">Minimal essentials for maximum comfort.</p>
+            <div className="mt-4 flex items-center gap-3">
+              <a aria-label="Instagram" href="#" className="p-2 rounded-full border hover:bg-stone-50"><Instagram className="h-4 w-4" /></a>
+              <a aria-label="Twitter" href="#" className="p-2 rounded-full border hover:bg-stone-50"><Twitter className="h-4 w-4" /></a>
+              <a aria-label="TikTok" href="#" className="p-2 rounded-full border hover:bg-stone-50"><Tiktok className="h-4 w-4" /></a>
+            </div>
+          </div>
+          <div>
+            <div className="font-semibold mb-3">Shop</div>
+            <ul className="space-y-2 text-stone-600">
+              <li><a href="#shop">New Arrivals</a></li>
+              <li><a href="#shop">Sets</a></li>
+              <li><a href="#shop">Robes</a></li>
+              <li><a href="#shop">Gift Cards</a></li>
+            </ul>
+          </div>
+          <div>
+            <div className="font-semibold mb-3">Company</div>
+            <ul className="space-y-2 text-stone-600">
+              <li><a href="#story">About</a></li>
+              <li><a href="#">Sustainability</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+            </ul>
+          </div>
+          <div>
+            <div className="font-semibold mb-3">Help</div>
+            <ul className="space-y-2 text-stone-600">
+              <li><a href="#">Shipping</a></li>
+              <li><a href="#">Returns</a></li>
+              <li><a href="#">Size Guide</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="text-center text-xs text-stone-500 pb-8">© {year} LoufeWear. All rights reserved.</div>
+      </footer>
+    </div>
+  );
+}
